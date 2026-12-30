@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>elixer</title>
+<meta name="description" content="How young founders really did it: the wins, the no’s and the parts they skip. Join the waitlist to get featured.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0b0c'/><circle cx='16' cy='16' r='7' fill='%23ff6d35'/><ellipse cx='16' cy='16' rx='13' ry='3.6' fill='none' stroke='%23e9e8e5' stroke-width='2' transform='rotate(-20 16 16)'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--void:#0b0b0c;--bone:#e9e8e5;--ember:#ff6d35;--dim:#a3a2a0;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--void);color:var(--bone);font:400 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h2,.mark{font-family:Archivo,"Arial Black",sans-serif;font-weight:700;font-stretch:125%;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(33px,5vw,76px)}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+
+/* The sea */
+.sea{height:340vh;position:relative}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#0e0e10,#4a4a4c 34%,#b9b8b5 52%,#2a2a2c 54%,#0b0b0c)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;inset:0 0 auto;padding:22px var(--gut);display:flex;justify-content:space-between;align-items:center;color:var(--bone);font-weight:600}
+.top a{padding:10px 0;text-underline-offset:4px}
+.cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(40px,5vh,56px);display:flex;justify-content:space-between;align-items:end;gap:24px 48px}
+.cap p{font-size:clamp(20px,2.1vw,30px);line-height:1.22;max-width:23em;text-wrap:balance}
+.cap:not(.first){opacity:0;visibility:hidden}
+.nogl .mark{position:absolute;inset:auto 0 48%;text-align:center;font-size:21vw}
+.view .mark{display:none}.nogl .mark{display:block}
+
+/* Email form */
+form{width:min(100%,460px);flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;position:relative;background:var(--bone);border-radius:4px;padding:5px}
+.row:focus-within{outline:3px solid var(--ember);outline-offset:2px}
+input{width:100%;border:0;background:none;color:var(--void);font:inherit;font-size:18px;padding:0 14px;height:50px;outline:0}
+.row [name=link]{grid-area:2/1/3/3;font-size:16px;height:46px;margin-top:5px;border-top:1px solid #c4c3c0}
+.row button{grid-area:1/2}
+input::placeholder{color:#676664}
+button{border:0;border-radius:2px;background:var(--ember);color:#fff;font:inherit;font-weight:600;font-size:18px;padding:0 22px;height:50px;cursor:pointer;color:var(--void)}
+button:hover{background:var(--void);color:var(--bone)}
+button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:1.5em;margin-top:8px;font-size:16px}
+.cap form{position:relative}.cap .msg{font-size:16px;text-wrap:wrap;width:100%;max-width:none;position:absolute;top:100%;margin:6px 0 0}
+.done .row{display:none}
+.cap .done .msg,.done .msg{position:static;font-size:22px;line-height:1.3;margin:0}
+
+/* Below the surface */
+.band{padding:clamp(80px,12vw,176px) var(--gut)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 8vw;align-items:end}
+.two p+p{margin-top:1em}
+.two p{font-size:clamp(18px,1.5vw,21px);max-width:32em}
+.day{border-top:1px solid #2b2b2e;padding-bottom:clamp(64px,8vw,120px)}
+.scrub{position:relative;margin-top:clamp(36px,5vw,72px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.scrub:active{cursor:grabbing}
+.scrub svg{display:block;width:100%;height:clamp(220px,28vw,400px);overflow:visible}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.scrub:has(:focus-visible){outline:3px solid var(--bone);outline-offset:14px}
+.say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 8vw;margin-top:40px;min-height:5.5em;align-items:baseline}
+.say h3{font-size:clamp(24px,2.8vw,42px);font-weight:700;font-stretch:125%;letter-spacing:-.03em;line-height:1.1}
+.say p{font-size:clamp(18px,1.5vw,21px);max-width:30em}
+.hint{color:var(--dim);margin-top:14px}
+.join{background:var(--bone);color:var(--void);padding-bottom:0;overflow:hidden}
+.join .two{padding-bottom:clamp(72px,10vw,150px)}
+.join form{width:100%}
+.join button{background:var(--void);color:var(--bone)}.join button:hover{background:#3a3a3d}
+.join .row{background:#fff}
+.join .msg{font-weight:600}
+footer{display:flex;justify-content:space-between;padding:20px 0;border-top:2px solid var(--void);font-weight:600}
+footer a{padding:4px 0}
+.join .mark{font-size:27.5vw;line-height:.8;padding:.06em 0 .16em;white-space:nowrap;text-align:center;margin-inline:calc(var(--gut)*-1)}
+@media(max-width:760px){
+  .cap{flex-direction:column;align-items:stretch}
+  .two,.say{grid-template-columns:minmax(0,1fr)}
+  .say{align-content:start;min-height:8em}
+  form{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="sea" id="top">
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <h1 class="hide">elixer</h1>
+    <div class="mark" aria-hidden="true">elixer</div>
+    <div class="top"><span>elixer</span><a href="#join">Get featured</a></div>
+    <div class="cap first">
+      <p>How young founders really did it. Join the waitlist to be featured.</p>
+      <form novalidate></form>
+    </div>
+    <div class="cap"><p>Everyone posts the wins.</p></div>
+    <div class="cap"><p>We go under for the no’s and the parts they skip.</p></div>
+  </div>
+</section>
+
+<section class="band two">
+  <h2>A new founder file every week</h2>
+  <div>
+    <p>Each file is one young founder and how it actually went. Not the launch post. The rejections, the wrong turns and the bit that usually gets left out.</p>
+    <p>The next one could be yours. You don’t need a big exit or a big following. You need a real story and the nerve to tell it straight.</p>
+  </div>
+</section>
+
+<section class="band day">
+  <h2>What goes in your file</h2>
+  <p class="hint">Drag along the line.</p>
+  <div class="scrub"><svg id="curve" aria-hidden="true"></svg>
+    <input id="stage" type="range" min="0" max="4" step="1" value="1" aria-label="Part of your founder file"></div>
+  <div class="say" aria-live="polite"><h3 id="sayT">The no’s</h3><p id="sayP">Who turned you down, and what you did the next day.</p></div>
+</section>
+
+<section class="band join" id="join">
+  <div class="two">
+    <h2>Tell us how you really did it</h2>
+    <form novalidate></form>
+  </div>
+  <footer><span>elixer</span><a href="#top">Back to top</a></footer>
+  <div class="mark" aria-hidden="true">elixer</div>
+</section>
+</main>
+
+<script id="frag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 R,C;uniform float T,L,W,H,F;uniform vec3 B;uniform vec4 K[6];uniform sampler2D X;
+#define D (H*.23)
+#define BR (R.x<R.y?.2:.27)
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+const vec3 SUN=vec3(.52,.2,.83),ICE=vec3(1.,.40,.15);
+vec3 grey(vec3 c){return vec3(1.02,1.,.985)*pow(dot(c,vec3(.36,.5,.14)),1.12);}
+vec3 buoy();
+vec3 sky(vec3 d){
+ float y=max(d.y,0.);
+ vec3 c=mix(vec3(1.,.62,.34),vec3(.80,.27,.15),smoothstep(0.,.2,y));
+ c=mix(c,vec3(.33,.10,.11),smoothstep(.14,.42,y));
+ c=mix(c,vec3(.075,.035,.055),smoothstep(.36,.68,y));
+ float k=fbm(vec2(d.x*1.6,y*13.)/(y+.4)+vec2(T*.004,3.));
+ if(d.z<.05)return grey(c);
+ vec2 v=vec2(d.x,max(d.y,0.))/d.z;
+ vec2 sc=v*70.,si=floor(sc);float sr=h2(si);
+ c+=vec3(1.,.9,.8)*step(.965,sr)*smoothstep(.09,.0,length(fract(sc)-.5))*smoothstep(.3,.6,y)*fract(sr*91.);
+ // the ringed planet
+ float as=R.x/R.y,pr=as<1.?.17:.27;vec2 o=as<1.?vec2(.07,.355):vec2(as*.16,.375);
+ vec2 q=(v-o)/pr;float ca=.94,sa=.34;vec2 g=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
+ float l=length(q),px=2.5/(R.y*pr);
+ float rr=length(vec2(g.x,g.y*4.2));
+ float ring=smoothstep(1.32,1.36,rr)*smoothstep(2.12,2.06,rr)*(.35+.65*n2(vec2(rr*17.,2.)))*(1.-.85*smoothstep(.03,.0,abs(rr-1.78)));
+ vec2 sd=vec2(-.83,.56);float shade=1.-.85*smoothstep(1.04,.86,abs(q.x*sd.y-q.y*sd.x))*smoothstep(.0,.5,dot(q,sd));
+ vec3 rc=vec3(1.,.80,.60)*ring*shade;
+ if(l<1.+px){
+  vec3 n=vec3(q,sqrt(max(1.-l*l,0.)));
+  float lit=smoothstep(-.25,.85,dot(n,normalize(vec3(.62,-.42,.5))));
+  float bd=fbm(vec2(g.y*7.+.5*fbm(g*2.5),1.));
+  vec3 pc=mix(vec3(.62,.24,.16),vec3(1.,.80,.60),smoothstep(.25,.7,bd));
+  pc=mix(vec3(.12,.045,.055),pc,lit);
+  pc*=1.-.45*smoothstep(.09,.0,abs(g.y-.24+.1*g.x*g.x));
+  c=mix(c,pc,smoothstep(1.+px,1.-px,l));
+ }
+ float front=g.y<0.?1.:smoothstep(1.-px,1.+px,l);
+ c=mix(c,rc/max(ring,.01),ring*front*.8);
+ // a small far moon
+ vec2 mq=(v-(as<1.?vec2(-.17,.55):vec2(-as*.36,.5)))/(pr*.12);float ml=length(mq);
+ c=mix(c,mix(vec3(.2,.07,.08),vec3(1.,.82,.66),smoothstep(-.3,.7,mq.x*.8-mq.y*.5)),smoothstep(1.08,.92,ml));
+ // haze over everything near the horizon
+ c=mix(c,vec3(1.,.60,.33),exp(-y*13.)*.85);
+ return grey(mix(c,vec3(1.,.66,.42),smoothstep(.5,.85,k)*.28*smoothstep(.02,.12,y)*smoothstep(.45,.2,y)));
+}
+float sand(vec2 p){
+ float b=-D-.045*p.y+(n2(p*.42+7.)-.5)*.34;
+ float w=p.y*9.+n2(p*.8)*6.+p.x*.9;
+ return b+.02*sin(w)*smoothstep(26.,4.,p.y+7.);
+}
+vec3 sandCol(vec3 p,vec3 rd,float t){
+ vec2 e=vec2(.03+t*.004,0);
+ vec3 n=normalize(vec3(sand(p.xz-e.xy)-sand(p.xz+e.xy),2.*e.x,sand(p.xz-e.yx)-sand(p.xz+e.yx)));
+ float l=max(dot(n,normalize(vec3(.6,.42,.5))),0.);
+ vec3 c=mix(vec3(.10,.035,.035),vec3(.72,.27,.15),l)*(.88+.2*n2(p.xz*38.));
+ // letters stand in their own shade
+ float sh=smoothstep(-2.6,-.1,p.z)*step(p.z,.3)*smoothstep(W*.54,W*.46,abs(p.x));
+ c*=1.-.5*sh;
+ float f=pow(1.-max(dot(n,-rd),0.),4.);
+ return mix(grey(c),sky(reflect(rd,n)),f*.6);
+}
+float ink(vec3 p){vec2 u=vec2(p.x/W+.5,(p.y+D)/H);
+ if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;return texture2D(X,u).r;}
+vec3 stone(vec3 p,float side){
+ // black alloy above the old surface; lit from within below it
+ vec3 c=vec3(.075,.045,.055)+vec3(.05,.022,.02)*fbm(p.xy*vec2(3.,1.2));
+ c+=vec3(.34,.12,.06)*smoothstep(1.6,.0,p.y)*.35;
+ vec2 u=vec2(p.x*2.2,p.y*3.4),i=floor(u),f=fract(u);
+ float seam=max(smoothstep(.03,.0,f.y),smoothstep(.02,.0,f.x)*step(.55,h2(i+2.)));
+ c*=1.-.45*seam*(1.-side);
+ if(side>.5)c=mix(vec3(.62,.24,.13),vec3(.95,.46,.24),smoothstep(-1.,3.,p.y))*.75;
+ c=grey(c);
+ // the probe lights the face and shows what is inside
+ vec3 pl=buoy()-p;float pd=dot(pl,pl),near=exp(-dot(pl.xy,pl.xy)*.36*clamp(12./W,1.,3.5)-pl.z*pl.z*.2);
+ c+=ICE*.55*near*(side>.5?.5:1.)*(.4+.6*max(-pl.z,0.)/sqrt(pd));
+ float old=smoothstep(-.04,-.12,p.y),under=max(old,max(F,smoothstep(.1,.42,near)));
+ float row=fract(p.y*8.),cell=h2(vec2(floor(p.x*9.+3.*h2(vec2(floor(p.y*8.),1.))),floor(p.y*8.)));
+ float lamp=smoothstep(.18,.26,row)*smoothstep(.62,.54,row)*step(.34,cell);
+ float pulse=.65+.35*sin(T*1.3+cell*40.);
+ c=mix(c,vec3(.03),old*.8);
+ c+=ICE*under*lamp*(.35+.75*pulse)*(side>.5?.35:1.);
+ c+=ICE*.06*old;
+ c+=ICE*smoothstep(.022,.0,abs(p.y+.07))*.9;
+ return c;
+}
+vec3 buoy(){float w=mix(0.,-D-.2,L);
+ return vec3(B.x,max(B.y+.04*sin(T*1.1),max(w,sand(B.xz))+BR*1.2),B.z);}
+vec3 solid(vec3 ro,vec3 rd,out float t){
+ t=1e4;vec3 c=sky(rd);
+ // sand
+ if(rd.y<.02){
+  float s=max((-D+.9-ro.y)/min(rd.y,-1e-4),0.);if(ro.y<-D+.9)s=.02;
+  for(int i=0;i<44;i++){vec3 p=ro+rd*s;float d=p.y-sand(p.xz);
+   if(d<.004*(1.+s*.2)){t=s;break;}s+=max(d*.75,.006*s);if(s>90.)break;}
+  if(t<1e3){vec3 p=ro+rd*t;c=mix(sandCol(p,rd,t),grey(vec3(.95,.52,.29)),1.-exp(-t*.02));}
+ }
+ // letters: a slab .7 deep
+ if(rd.z>.0){
+  float a=(0.-ro.z)/rd.z;
+  if(a>0.&&a<t){
+   vec3 p=ro+rd*a;float k=smoothstep(.36,.64,ink(p));
+   vec3 back=c;float tb=t;
+   for(int i=1;i<15;i++){float s=(float(i)*.05-ro.z)/rd.z;vec3 q=ro+rd*s;
+    if(s<t&&ink(q)>.5){back=stone(q,1.);tb=s;break;}}
+   c=mix(back,stone(p,0.),k);t=k>.5?a:tb;
+  }
+ }
+ // buoy
+ vec3 o=buoy(),q=ro-o;float r=BR,b=dot(q,rd),h=b*b-dot(q,q)+r*r;
+ if(h>0.){float s=-b-sqrt(h);if(s>0.&&s<t){
+  vec3 n=(q+rd*s)/r;float an=.35+.12*sin(T*.5),ax=n.x*sin(an)+n.y*cos(an);
+  vec3 rf=reflect(rd,n);
+  c=mix(vec3(.05,.03,.04),rf.y>0.?mix(vec3(1.,.6,.33),vec3(.12,.05,.07),smoothstep(0.,.6,rf.y)):vec3(.08,.03,.035),.35+.6*pow(1.-max(dot(n,-rd),0.),2.));
+  c=grey(c)+ICE*smoothstep(.085,.06,abs(ax))*1.25;
+  t=s;}}
+ return c;
+}
+void main(){
+ vec2 u=(2.*gl_FragCoord.xy-R)/R.y;
+ float e=L*L*(3.-2.*L);
+ vec3 ro=vec3(mix(0.,-.5,e),mix(1.05,.75,e),mix(-7.,-7.7,e));ro.xy+=C;
+ vec3 rd=normalize(vec3(u.x+ro.x/ro.z*1.5,u.y-mix(-.04,.12,e),1.5));
+ float w=mix(0.,-D-.2,L),t;
+ vec3 c=solid(ro,rd,t);
+ float a=rd.y<0.?(w-ro.y)/rd.y:1e5;
+ if(a<t){
+  vec3 p=ro+rd*a;float far=1./(1.+a*.09),am=mix(.085,.035,e)*far;
+  vec2 q=p.xz*vec2(1.,1.7);
+  vec2 g=vec2(fbm(q+vec2(T*.22,T*.1))-fbm(q+vec2(.12+T*.22,T*.1)),fbm(q*1.1+vec2(9.,-T*.26))-fbm(q*1.1+vec2(9.,.12-T*.26)))/.12;
+  vec2 ring=vec2(0.);
+  for(int i=0;i<6;i++){vec2 v=p.xz-K[i].xy;float dd=length(v),age=K[i].z,f=dd-age*1.5;
+   ring+=v/max(dd,.05)*sin(f*11.)*exp(-f*f*7.)*exp(-age*1.15)*K[i].w;}
+  vec3 n=normalize(vec3(g.x*am+ring.x,1.,g.y*am+ring.y));
+  vec3 rr=reflect(rd,n);rr.y=abs(rr.y)+.002;
+  float t2;vec3 rc=solid(p+vec3(0,.01,0),normalize(rr),t2);
+  float dep=max(w-sand(p.xz),0.);
+  float path=min(t-a,40.);
+  vec3 body=mix(vec3(.02),c,exp(-path*vec3(1.)));
+  float fr=.34+.66*pow(1.-max(dot(n,-rd),0.),4.);
+  c=mix(body,rc,clamp(fr,0.,.92));
+  float edge=smoothstep(.10,.0,dep+.05*sin(T*.7+p.x*1.3)+.03)*smoothstep(.35,.7,n2(p.xz*9.+T*.15));
+  c=mix(c,vec3(.75),edge*.2);
+  // water lapping at the letters
+  float lap=ink(vec3(p.x,w+.02,0.))*smoothstep(.16,.0,abs(p.z+.06+.05*sin(T+p.x*5.)));
+  c+=vec3(.5)*lap*.4*step(p.z,.02);
+  c=mix(c,grey(vec3(.98,.56,.31)),1.-exp(-a*.016));
+ }
+ if(rd.y<0.){vec3 g=ro+rd*min(a,t)-buoy();c+=ICE*.2/(1.+dot(g,g)*6.);}
+ float v=gl_FragCoord.y/R.y;
+ c=mix(c,vec3(.035),.78*smoothstep(.36,.0,v)); // quiet ground for the words
+ c=pow(max(c,0.),vec3(1.06));
+ c+=(h2(gl_FragCoord.xy+fract(T))-.5)*.022;
+ gl_FragColor=vec4(c,1.);
+}
+</script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- waitlist forms ---------- */
+const forms=$$('main form');
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzNJSgfIjqVfKoAsm1ypGWuvQH937jiUI7sDra3A9JXQWa35yw8ARcdFSZ4B-tUdFMm/exec'; // the web app link from google-sheet-script.txt
+const local=['localhost','127.0.0.1'].includes(location.hostname); // server.py here, the Google Sheet online
+forms.forEach((f,i)=>{
+  f.innerHTML=`<label class="hide" for="email${i}">Email address</label>
+  <div class="row"><input id="email${i}" name="email" type="email" autocomplete="email" placeholder="you@email.com" aria-describedby="msg${i}"><label class="hide" for="link${i}">Instagram or startup link, optional</label><input id="link${i}" name="link" type="text" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Instagram or startup link (optional)"><button>Join waitlist</button></div>
+  <div class="hide" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+  <p class="msg" id="msg${i}" role="status"></p>`;
+  const msg=$('.msg',f), input=f.elements.email, btn=$('button',f);
+  const fail=t=>{msg.textContent=t;input.setAttribute('aria-invalid','true');input.focus({preventScroll:true})};
+  input.oninput=()=>{msg.textContent='';input.removeAttribute('aria-invalid')};
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const email=input.value.trim();
+    if(!email)return fail('Add your email first.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return fail('Check that email address and try again.');
+    btn.disabled=true;
+    try{
+      const data={email,link:f.elements.link.value.trim(),website:f.elements.website.value};
+      if(!local&&!SHEET_URL)return fail('Signups aren’t open yet. Check back soon.');
+      // No content type for the Sheet: a plain text request is the only kind Google accepts from another site.
+      const r=await fetch(local?'/api/join':SHEET_URL,{method:'POST',body:JSON.stringify(data)});
+      const d=await r.json();
+      if(!d.ok)return fail(d.error||'That didn’t go through. Try again in a moment.');
+      for(const g of forms){g.classList.add('done');$('.msg',g).textContent='You’re on the list. We’ll email you about your founder file.'}
+      dispatchEvent(new Event('joined'));
+    }catch{fail('That didn’t go through. Try again in a moment.')}
+    finally{btn.disabled=false}
+  };
+});
+
+/* ---------- founder file line: drag, tap or arrow keys ---------- */
+const svg=$('#curve'),scrub=$('.scrub'),range=$('#stage'),sayT=$('#sayT'),sayP=$('#sayP');
+const parts=[
+  ['The start','What you thought this would be.'],
+  ['The no’s','Who turned you down, and what you did the next day.'],
+  ['The wins','The part you already post. We want that too.'],
+  ['The parts you skip','What you leave out when people ask how it went.'],
+  ['Right now','Where you really are today, not where your bio says.']];
+let at=.25,stage=1;
+const curve=()=>{
+  const w=svg.clientWidth,h=svg.clientHeight;
+  if(!w)return;
+  const mid=h*.5,amp=h*.46,y=x=>mid-amp*Math.cos(x*4*Math.PI);
+  const line=(a,b)=>{let d='';for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;d+=`${i?'L':'M'}${(x*w).toFixed(1)} ${y(x).toFixed(1)}`}return d};
+  const cuts=[0,.125,.375,.625,.875,1],cx=at*w,cy=y(at);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.innerHTML=parts.map((_,i)=>`<path d="${line(cuts[i],cuts[i+1])}V${mid}H${cuts[i]*w}Z" fill="${i===stage?'#e9e8e5':i%2?'#1c1c1f':'#3a3a3e'}"/>`).join('')+
+    `<path d="M0 ${mid}H${w}" stroke="#77767a"/><path d="${line(0,1)}" fill="none" stroke="#77767a" stroke-width="2"/>`+
+    `<path d="M${cx} ${mid}V${cy}" stroke="#ff6d35" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="20" fill="#ff6d35" opacity=".25"/><circle cx="${cx}" cy="${cy}" r="10" fill="#ff6d35"/>`;
+};
+const move=v=>{
+  at=Math.min(1,Math.max(0,v));
+  const n=Math.round(at*4);
+  if(n!==stage){stage=n;[sayT.textContent,sayP.textContent]=parts[n]}
+  range.value=n;range.setAttribute('aria-valuetext',parts[n][0]);
+  curve();
+};
+const drag=e=>{const b=svg.getBoundingClientRect();move((e.clientX-b.left)/b.width)};
+scrub.addEventListener('pointerdown',e=>{scrub.setPointerCapture(e.pointerId);drag(e)});
+scrub.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'?e.buttons&1:scrub.hasPointerCapture(e.pointerId))drag(e)});
+range.addEventListener('input',()=>move(range.value/4));
+range.setAttribute('aria-valuetext',parts[1][0]);
+const curveRO=new ResizeObserver(curve);curveRO.observe(svg);
+
+/* ---------- the sea ---------- */
+const sea=$('.sea'),view=$('.view'),cv=$('canvas'),caps=$$('.cap');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let tide=0,goal=0;
+const read=()=>{
+  const p=Math.min(1,Math.max(0,scrollY/(sea.offsetHeight-innerHeight)));
+  goal=Math.min(1,p/.86);
+  const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
+  const ramp=(a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+  show(caps[0],1-ramp(.1,.2));
+  show(caps[1],ramp(.26,.34)*(1-ramp(.5,.57)));
+  show(caps[2],ramp(.63,.71));
+};
+addEventListener('scroll',read,{passive:true});read();tide=goal;
+
+const gl=cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'});
+const start=()=>{
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,$('#frag').textContent));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n),uR=U('R'),uT=U('T'),uL=U('L'),uW=U('W'),uH=U('H'),uC=U('C'),uB=U('B'),uF=U('F'),uK=U('K[0]');
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+
+  let scale=Math.min(devicePixelRatio||1,1.5),W=1,H=1,slow=0,last=0,seen=true;
+  const letters=(lines,wide)=>{ // draw the name tight to its box, return width/height
+    const c=document.createElement('canvas'),x=c.getContext('2d'),S=600,font=`800 ${wide?"expanded ":""}${S}px Archivo,"Arial Black",sans-serif`;
+    x.font=font;
+    const m=lines.map(l=>x.measureText(l)),lw=m.map(a=>a.actualBoundingBoxLeft+a.actualBoundingBoxRight),
+      w=Math.max(...lw),up=m.map(a=>a.actualBoundingBoxAscent),gap=S*.09,h=up.reduce((a,b)=>a+b)+gap*(lines.length-1);
+    c.width=1024;c.height=Math.min(2048,Math.round(1024*h/w));
+    x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+    x.setTransform(c.width/w*.99,0,0,c.height/h*.99,5,c.height*.01);x.font=font;x.fillStyle='#fff';
+    let y=0;lines.forEach((l,i)=>{y+=up[i];x.save();x.scale(w/lw[i],1);x.fillText(l,m[i].actualBoundingBoxLeft,y);x.restore();y+=gap});
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    return w/h;
+  };
+  let mode;let ratio=1;
+  const size=()=>{
+    const w=view.clientWidth,h=view.clientHeight,tall=w/h<.95;
+    cv.width=Math.round(w*scale);cv.height=Math.round(h*scale);
+    gl.viewport(0,0,cv.width,cv.height);
+    if(mode!==tall){mode=tall;ratio=letters(['elixer'],!tall)}
+    W=2*(7/1.5)*(w/h)*.88;H=Math.min(W/ratio*(tall?1.7:1.25),4.7);
+    W=Math.min(W,H*ratio*1.15);
+  };
+  /* The probe goes where the pointer is, using the same camera as the shader. */
+  const mix=(a,b,k)=>a+(b-a)*k;
+  let ptr=null,flash=0,probe=null,dropped=null,lastDrop=0,next=0;
+  const cam=[0,0],rip=Array.from({length:6},()=>({x:0,z:0,t:-1e6,p:0}));
+  const ripple=(p,t,power)=>{rip[next]={x:p[0],z:p[2],t,p:power};next=(next+1)%6;dropped=[...p];lastDrop=t};
+  const steer=(t,dt)=>{
+    const w=view.clientWidth,h=view.clientHeight,e=tide*tide*(3-2*tide),R=w<h?.2:.27,
+      floor=-tide*(H*.23+.2)+R*1.35,ro=[mix(0,-.5,e)+cam[0],mix(1.05,.75,e)+cam[1],mix(-7,-7.7,e)];
+    let to=[W*.285,floor,-2.6];
+    if(ptr){
+      const d=[(2*ptr[0]-w)/h+ro[0]/ro[2]*1.5,(h-2*ptr[1])/h-mix(-.04,.12,e),1.5];
+      let s=(-1.6-ro[2])/1.5;
+      if(ro[1]+d[1]*s<floor)s=Math.max((floor-ro[1])/d[1],(-4.4-ro[2])/1.5);
+      to=[ro[0]+d[0]*s,Math.max(floor,ro[1]+d[1]*s),ro[2]+1.5*s];
+    }
+    const k=still.matches||!probe?1:1-Math.exp(-dt*.0075);
+    probe=probe?probe.map((v,i)=>mix(v,to[i],k)):to;
+    const ck=1-Math.exp(-dt*.003);
+    if(!still.matches){cam[0]=mix(cam[0],ptr?(ptr[0]/w-.5)*.7:0,ck);cam[1]=mix(cam[1],ptr?(.5-ptr[1]/h)*.22:0,ck)}
+    if(!still.matches&&probe[1]<floor+.35&&t-lastDrop>170&&(!dropped||Math.hypot(probe[0]-dropped[0],probe[2]-dropped[2])>.4))ripple(probe,t,.11);
+    flash*=Math.exp(-dt*.0007);
+  };
+  let rest;
+  const point=e=>{
+    const b=view.getBoundingClientRect();ptr=[e.clientX-b.left,e.clientY-b.top];dirty=true;
+    clearTimeout(rest);if(e.pointerType!=='mouse')rest=setTimeout(()=>{ptr=null;dirty=true},3500); // no cursor to follow after a tap
+  };
+  view.addEventListener('pointermove',point,{passive:true});
+  view.addEventListener('pointerdown',e=>{point(e);if(!still.matches&&!e.target.closest('form,a')){steer(performance.now(),400);ripple(probe,performance.now(),.3)}},{passive:true});
+  view.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){ptr=null;dirty=true}});
+  addEventListener('joined',()=>{flash=1;dirty=true;if(!still.matches&&probe)ripple(probe,performance.now(),.4)});
+  const draw=t=>{
+    gl.uniform2f(uC,cam[0],cam[1]);gl.uniform3f(uB,...(probe||[W*.285,.36,-2.6]));gl.uniform1f(uF,flash);
+    gl.uniform4fv(uK,rip.flatMap(q=>[q.x,q.z,Math.min(99,Math.max(0,(t-q.t)/1000)),q.p]));
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,still.matches?4:t/1000+4);
+    gl.uniform1f(uL,tide);gl.uniform1f(uW,W);gl.uniform1f(uH,H);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+  const loop=t=>{
+    if(!seen)return;
+    requestAnimationFrame(loop);
+    if(still.matches&&Math.abs(goal-tide)<1e-4&&!dirty)return;
+    const dt=t-last;last=t;
+    // drop resolution on machines that can't keep up
+    if(dt<200)slow=dt>30?slow+1:Math.max(0,slow-1);
+    if(slow>25&&scale>.55){scale*=.8;slow=0;size()}
+    tide=still.matches?goal:tide+(goal-tide)*Math.min(1,dt*.006);
+    dirty=false;steer(t,Math.min(dt,100));draw(t);
+  };
+  let dirty=true;
+  const sizeRO=new ResizeObserver(()=>{size();dirty=true;draw(performance.now())});sizeRO.observe(view);
+  const io=new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was){dirty=true;requestAnimationFrame(loop)}});io.observe(view);
+  size();requestAnimationFrame(loop);
+};
+const flat=e=>{console.warn('Sea not drawn:',e);cv.remove();view.classList.add('nogl')};
+cv.addEventListener('webglcontextlost',()=>flat('context lost'));
+if(!gl)flat('no WebGL');
+else Promise.race([Promise.all(['800 expanded 100px Archivo','800 100px Archivo'].map(f=>document.fonts.load(f,'elixer'))),new Promise(r=>setTimeout(r,2500))])
+  .catch(()=>{}).then(()=>{try{start()}catch(e){flat(e)}});
+}
+</script>
+</body>
+</html>
